@@ -3,12 +3,16 @@
 // Deterministic, stdlib only, no network.
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 
-const formula = readFileSync(new URL("./formula.txt", import.meta.url), "utf8").trim();
-const len = [...formula].length;
-if (len < 1 || len > 600) {
-  throw new Error(`formula must be 1-600 characters, got ${len}`);
+function assertFormulaLength(formula: string, min: number, max: number): void {
+  const len = [...formula].length;
+  if (len < min || len > max) {
+    throw new Error(`formula must be ${min}-${max} characters, got ${len}`);
+  }
 }
-if (!formula.trim()) throw new Error("formula must not be whitespace only");
+
+const formula = readFileSync(new URL("./formula.txt", import.meta.url), "utf8").trim();
+assertFormulaLength(formula, 1, 600);
+const len = [...formula].length;
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", formula, "utf8");
 console.log(`wrote /output/entry.txt (${len} chars)`);
