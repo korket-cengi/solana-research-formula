@@ -10,8 +10,11 @@ function assertFormulaLength(formula: string, min: number, max: number): void {
   }
 }
 
+const MIN_FORMULA_LENGTH = 1;
+const MAX_FORMULA_LENGTH = 600;
+
 const formula = readFileSync(new URL("./formula.txt", import.meta.url), "utf8").trim();
-assertFormulaLength(formula, 1, 600);
+assertFormulaLength(formula, MIN_FORMULA_LENGTH, MAX_FORMULA_LENGTH);
 const len = [...formula].length;
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", formula, "utf8");
